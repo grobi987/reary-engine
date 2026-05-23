@@ -65,6 +65,7 @@ subdir('engine')
 subdir('client')
 subdir('console')
 subdir('mailer')
+subdir('daemon')
 
 web_process_sources = files(
   'client/web-process/web-process-extension.vala',

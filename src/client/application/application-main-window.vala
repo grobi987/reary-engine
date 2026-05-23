@@ -707,7 +707,7 @@ public class Application.MainWindow :
             ? account.get_folder(this.selected_folder)
             : null
         );
-        string title = _("Geary");
+        string title = "Reary";
         string? account_name = null;
         string? folder_name = null;
         if (account != null && folder != null) {
@@ -1356,6 +1356,16 @@ public class Application.MainWindow :
         this.conversation_list_headerbar.bind_property(
             "selection-open",
             this.conversation_list_view, "selection-mode-enabled",
+            SYNC_CREATE | BIDIRECTIONAL
+        );
+        this.conversation_list_headerbar.bind_property(
+            "filter-unread",
+            this.conversation_list_view, "filter-unread",
+            SYNC_CREATE | BIDIRECTIONAL
+        );
+        this.conversation_list_headerbar.bind_property(
+            "filter-flagged",
+            this.conversation_list_view, "filter-flagged",
             SYNC_CREATE | BIDIRECTIONAL
         );
         this.conversation_headerbar.bind_property(

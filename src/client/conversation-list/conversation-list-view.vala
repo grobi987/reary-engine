@@ -40,6 +40,12 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         get; set; default = new Gee.HashSet<Geary.App.Conversation>();
     }
 
+    /** Show only conversations with at least one unread message. */
+    public bool filter_unread { get; set; default = false; }
+
+    /** Show only conversations with at least one starred message. */
+    public bool filter_flagged { get; set; default = false; }
+
     private Application.Configuration config;
 
     private Gtk.GestureMultiPress press_gesture;
@@ -63,6 +69,9 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
         this.list.row_activated.connect(on_row_activated);
 
         this.list.set_header_func(header_func);
+        this.list.set_filter_func(filter_func);
+        this.notify["filter-unread"].connect(() => this.list.invalidate_filter());
+        this.notify["filter-flagged"].connect(() => this.list.invalidate_filter());
 
         this.vadjustment.value_changed.connect(maybe_load_more);
         this.vadjustment.value_changed.connect(update_visible_conversations);
@@ -103,6 +112,23 @@ public class ConversationList.View : Gtk.ScrolledWindow, Geary.BaseInterface {
             sep.show();
             row.set_header(sep);
         }
+    }
+
+    private bool filter_func(Gtk.ListBoxRow base_row) {
+        if (!this.filter_unread && !this.filter_flagged) {
+            return true;
+        }
+        var row = base_row as Row;
+        if (row == null) {
+            return true;
+        }
+        if (this.filter_unread && !row.conversation.is_unread()) {
+            return false;
+        }
+        if (this.filter_flagged && !row.conversation.is_flagged()) {
+            return false;
+        }
+        return true;
     }
 
     /**

@@ -1,7 +1,7 @@
 [Desktop Entry]
-Name=Geary
-GenericName=Email
-Comment=Send and receive email
+Name=Reary
+GenericName=E-Mail
+Comment=E-Mails senden und empfangen
 # Translators: These are desktop search terms. Do not translate semicolons, end line with a semicolon.
 Keywords=Mail;E-mail;email;IMAP;GMail;Yahoo;Hotmail;Outlook;
 # Translators: Do NOT translate or transliterate this text (this is an icon file name)!
@@ -20,9 +20,9 @@ X-GNOME-UsesNotifications=true
 X-Purism-FormFactor=Workstation;Mobile;
 
 [Desktop Action compose]
-Name=Compose Message
+Name=Nachricht verfassen
 Exec=geary mailto:
 
 [Desktop Action new-window]
-Name=New Window
+Name=Neues Fenster
 Exec=geary --new-window

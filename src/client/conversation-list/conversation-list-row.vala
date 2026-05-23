@@ -144,6 +144,10 @@ internal class ConversationList.Row : Gtk.ListBoxRow {
         } else {
             this.flagged_icon.hide();
         }
+
+        // Tell the ListBox to re-evaluate its filter for this row,
+        // so toggle-unread/toggle-star reflects in active filter views.
+        this.changed();
     }
 
     private string get_participants() {

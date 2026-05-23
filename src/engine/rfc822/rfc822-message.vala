@@ -661,6 +661,14 @@ public class Geary.RFC822.Message : BaseObject, EmailHeaderSet {
     }
 
     /**
+     * Returns the raw value of an arbitrary RFC822 header, or null
+     * if not present. Case-insensitive on the header name.
+     */
+    public string? get_raw_header(string name) {
+        return this.message.get_header(name);
+    }
+
+    /**
      * Returns the body of the message.
      */
     public Text get_body() {

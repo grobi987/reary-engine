@@ -63,6 +63,23 @@
       </packing>
     </child>
     <child>
+      <object class="GtkMenuButton" id="filter_button">
+        <property name="visible">True</property>
+        <property name="focus_on_click">False</property>
+        <property name="receives_default">False</property>
+        <property name="tooltip_text">Konversationen filtern</property>
+        <child>
+          <object class="GtkLabel" id="filter_button_label">
+            <property name="visible">True</property>
+            <property name="label">Filter</property>
+          </object>
+        </child>
+      </object>
+      <packing>
+        <property name="pack_type">end</property>
+      </packing>
+    </child>
+    <child>
       <object class="GtkToggleButton" id="selection_button">
         <property name="visible">True</property>
         <property name="focus_on_click">False</property>

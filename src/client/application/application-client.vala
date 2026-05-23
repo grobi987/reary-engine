@@ -12,7 +12,7 @@
  */
 public class Application.Client : Gtk.Application {
 
-    public const string NAME = "Geary" + Config.NAME_SUFFIX;
+    public const string NAME = "Reary" + Config.NAME_SUFFIX;
     public const string RESOURCE_BASE_PATH = "/org/gnome/Geary";
     public const string SCHEMA_ID = "org.gnome.Geary";
     public const string DESCRIPTION = _("Send and receive email");
@@ -240,9 +240,9 @@ public class Application.Client : Gtk.Application {
             new Gee.LinkedList<RuntimeDetail?>();
 
         /// Application runtime information label
-        info.add({ _("Geary version"), Config.VERSION });
+        info.add({ "Reary-Version", Config.VERSION });
         /// Application runtime information label
-        info.add({ _("Geary revision"), Config.REVNO });
+        info.add({ "Reary-Revision", Config.REVNO });
         /// Application runtime information label
         info.add({ _("GTK version"),
                     "%u.%u.%u".printf(
@@ -541,7 +541,7 @@ public class Application.Client : Gtk.Application {
             "logo-icon-name", Config.APP_ID,
             "version", Config.REVNO == "" ? Config.VERSION : "%s (%s)".printf(Config.VERSION, Config.REVNO),
             "website", "https://gitlab.gnome.org/GNOME/geary/-/wikis",
-            "website-label", _("Visit the Geary web site"),
+            "website-label", "Reary-Webseite besuchen",
             "title", _("About %s").printf(NAME),
             // Translators: add your name and email address to receive
             // credit in the About dialog For example: Yamada Taro
